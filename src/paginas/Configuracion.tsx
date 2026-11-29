@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { descargarRespaldo, importarRespaldoDesdeArchivo } from '@/servicios/respaldo'
+import { SeccionPeriodos } from '@/modulos/periodos/SeccionPeriodos'
 import { mensajeDeError } from '@/utilidades/errores'
 
 export function Configuracion() {
@@ -64,6 +65,8 @@ export function Configuracion() {
         titulo="Configuración"
         descripcion="Preferencias generales, periodos y respaldos."
       />
+
+      <SeccionPeriodos />
 
       <Card>
         <CardHeader>
