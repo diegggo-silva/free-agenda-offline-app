@@ -1,7 +1,5 @@
-import { BookOpen } from 'lucide-react'
-
-import { EstadoVacio } from '@/componentes/diseno/EstadoVacio'
 import { EncabezadoPagina } from '@/componentes/diseno/EncabezadoPagina'
+import { SeccionAsignaturas } from '@/modulos/asignaturas/SeccionAsignaturas'
 
 export function Asignaturas() {
   return (
@@ -10,12 +8,7 @@ export function Asignaturas() {
         titulo="Asignaturas"
         descripcion="Tus materias, su color, profesor y periodo."
       />
-      <EstadoVacio
-        icono={BookOpen}
-        titulo="Módulo en construcción"
-        descripcion="Aquí crearás y editarás tus asignaturas con color, créditos y horas de estudio."
-        className="py-16"
-      />
+      <SeccionAsignaturas />
     </div>
   )
 }
