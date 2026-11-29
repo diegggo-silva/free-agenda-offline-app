@@ -1,32 +1,77 @@
-# React + TypeScript + Vite
+# Super Agenda
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Agenda académica **offline-first** para escritorio y celular. Permite gestionar
+asignaturas, profesores, horarios, eventos y calificaciones con cálculo de
+promedio ponderado, guardando todo localmente en el dispositivo.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Vite + React + TypeScript**
+- **Tailwind CSS v4 + shadcn/ui** (iconos con `lucide-react`)
+- **React Router** para navegación
+- **Dexie.js** (IndexedDB) para persistencia local
+- **Zod + React Hook Form** para validación
+- **date-fns** para fechas
+- **PWA** con `vite-plugin-pwa` (instalable y con app shell offline)
+- **Vitest + Testing Library** para pruebas
+- **oxlint + Prettier** para calidad y formato
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm run dev          # servidor de desarrollo
+npm run build        # compilación de producción
+npm run preview      # previsualizar la compilación
+npm run lint         # análisis estático
+npm run format       # formatear con Prettier
+npm run format:check # verificar formato
+npm run typecheck    # verificar tipos
+npm run test         # ejecutar pruebas
+npm run test:watch   # pruebas en modo vigilancia
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Estructura
+
+```text
+src/
+  aplicacion/        # App, proveedores y rutas
+  componentes/
+    diseno/          # componentes de layout y diseño propios
+  components/ui/     # componentes generados por shadcn/ui (excepción de idioma)
+  lib/               # utilidades generadas por shadcn/ui (excepción de idioma)
+  navegacion/        # configuración de la navegación
+  paginas/           # páginas de la aplicación
+  modulos/           # lógica por dominio (se irá agregando)
+  baseDatos/         # configuración de Dexie/IndexedDB (se irá agregando)
+  servicios/         # acceso a datos y respaldos (se irá agregando)
+  tipos/             # tipos compartidos (se irá agregando)
+  utilidades/        # funciones puras y helpers (se irá agregando)
+  ganchos/           # hooks reutilizables (se irá agregando)
+```
+
+### Convención de nombres
+
+- Código propio, carpetas, archivos, tablas y campos **en español**.
+- Se mantienen en inglés únicamente las rutas y nombres que las herramientas
+  exigen (`package.json`, `vite.config.ts`, `tsconfig.json`, `components.json`,
+  `src/components/ui`, `src/lib`).
+- Entidades de la base de datos: `periodos`, `profesores`, `asignaturas`,
+  `horarios`, `excepcionesHorario`, `eventos`, `calificaciones`,
+  `configuracion`.
+
+## Fases
+
+- [x] **Fase 0** — Fundación: proyecto, Tailwind, shadcn/ui, PWA, pruebas y shell.
+- [ ] **Fase 1** — Datos y respaldo: Dexie, entidades y exportar/importar JSON.
+- [ ] **Fase 2** — Periodos, profesores y asignaturas.
+- [ ] **Fase 3** — Agenda: horario recurrente, excepciones y eventos.
+- [ ] **Fase 4** — Calificaciones: promedio ponderado y simulador.
+- [ ] **Fase 5** — Tablero con datos reales.
+- [ ] **Fase 6** — Complementos: recordatorios, exportaciones y seguridad.
+
+## Notas
+
+- Los datos viven en el navegador (IndexedDB). Exporta un respaldo con
+  frecuencia: borrar la caché del navegador elimina los datos.
+- Las notificaciones con la aplicación cerrada no están garantizadas en web
+  pura; se abordarán en una fase posterior.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Super Agenda">
+  <rect width="512" height="512" rx="96" fill="#4f46e5" />
+  <rect x="112" y="144" width="288" height="272" rx="32" fill="#ffffff" />
+  <rect x="112" y="144" width="288" height="72" rx="32" fill="#c7d2fe" />
+  <rect x="152" y="104" width="32" height="80" rx="16" fill="#ffffff" />
+  <rect x="328" y="104" width="32" height="80" rx="16" fill="#ffffff" />
+  <rect x="152" y="256" width="56" height="48" rx="10" fill="#4f46e5" />
+  <rect x="228" y="256" width="56" height="48" rx="10" fill="#a5b4fc" />
+  <rect x="304" y="256" width="56" height="48" rx="10" fill="#a5b4fc" />
+  <rect x="152" y="324" width="56" height="48" rx="10" fill="#a5b4fc" />
+  <rect x="228" y="324" width="56" height="48" rx="10" fill="#4f46e5" />
+</svg>
