@@ -12,6 +12,7 @@ promedio ponderado, guardando todo localmente en el dispositivo.
 - **Dexie.js** (IndexedDB) para persistencia local
 - **Zod + React Hook Form** para validación
 - **date-fns** para fechas
+- **next-themes** para tema claro, oscuro o del sistema
 - **PWA** con `vite-plugin-pwa` (instalable y con app shell offline)
 - **Vitest + Testing Library** para pruebas
 - **oxlint + Prettier** para calidad y formato
@@ -62,16 +63,43 @@ src/
 ## Fases
 
 - [x] **Fase 0** — Fundación: proyecto, Tailwind, shadcn/ui, PWA, pruebas y shell.
-- [ ] **Fase 1** — Datos y respaldo: Dexie, entidades y exportar/importar JSON.
-- [ ] **Fase 2** — Periodos, profesores y asignaturas.
-- [ ] **Fase 3** — Agenda: horario recurrente, excepciones y eventos.
-- [ ] **Fase 4** — Calificaciones: promedio ponderado y simulador.
-- [ ] **Fase 5** — Tablero con datos reales.
-- [ ] **Fase 6** — Complementos: recordatorios, exportaciones y seguridad.
+- [x] **Fase 1** — Datos y respaldo: Dexie, entidades y exportar/importar JSON.
+- [x] **Fase 2** — Periodos, profesores y asignaturas.
+- [x] **Fase 3** — Agenda: horario recurrente, excepciones y eventos.
+- [x] **Fase 4** — Calificaciones: promedio ponderado y simulador.
+- [x] **Fase 5** — Tablero con datos reales.
+- [x] **Fase 6** — Complementos: recordatorios, exportaciones y seguridad.
+
+## Recordatorios y notificaciones
+
+La campana del encabezado muestra exámenes y entregas próximas (según los
+días de aviso configurados) y las clases que quedan hoy. Si activas las
+notificaciones en **Configuración → Preferencias**, la app pide permiso al
+navegador y muestra cada recordatorio una sola vez (las clases, una vez al día).
+
+En web pura las notificaciones solo se muestran con la aplicación abierta o
+instalada; no están garantizadas con la app cerrada.
+
+## Exportaciones
+
+- **Calendario (.ics)**: exporta clases, excepciones, exámenes y entregas del
+  periodo activo para Google Calendar, Apple Calendar u Outlook.
+- **Calificaciones (.csv)**: exporta evaluaciones, notas, pesos y aportes para
+  Excel o Google Sheets (separador `;`, decimal con coma y BOM UTF-8).
+
+## Seguridad y respaldo
+
+- Todos los datos viven en IndexedDB, en este dispositivo. No hay cuentas ni
+  servidores.
+- Exporta un respaldo JSON con frecuencia; en Configuración se muestra la fecha
+  del último respaldo y se avisa si nunca se ha exportado.
+- La zona de peligro permite borrar todos los datos tras escribir una palabra
+  de confirmación.
+- Al importar un respaldo se reemplazan todos los datos actuales.
 
 ## Notas
 
 - Los datos viven en el navegador (IndexedDB). Exporta un respaldo con
   frecuencia: borrar la caché del navegador elimina los datos.
 - Las notificaciones con la aplicación cerrada no están garantizadas en web
-  pura; se abordarán en una fase posterior.
+  pura; los avisos funcionan con la app abierta o instalada.

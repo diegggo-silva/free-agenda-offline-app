@@ -1,30 +1,22 @@
 import { useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 
-import { useLiveQuery } from 'dexie-react-hooks'
-import { Download, HardDrive, Upload } from 'lucide-react'
+import { Download, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { baseDatos } from '@/baseDatos/baseDatos'
 import { EncabezadoPagina } from '@/componentes/diseno/EncabezadoPagina'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { descargarRespaldo, importarRespaldoDesdeArchivo } from '@/servicios/respaldo'
+import { SeccionExportaciones } from '@/modulos/exportaciones/SeccionExportaciones'
 import { SeccionPeriodos } from '@/modulos/periodos/SeccionPeriodos'
+import { SeccionPreferencias } from '@/modulos/configuracion/SeccionPreferencias'
+import { SeccionSeguridad } from '@/modulos/configuracion/SeccionSeguridad'
+import { descargarRespaldo, importarRespaldoDesdeArchivo } from '@/servicios/respaldo'
 import { mensajeDeError } from '@/utilidades/errores'
 
 export function Configuracion() {
   const entradaArchivo = useRef<HTMLInputElement>(null)
   const [importando, setImportando] = useState(false)
-
-  const resumen = useLiveQuery(async () => ({
-    periodos: await baseDatos.periodos.count(),
-    profesores: await baseDatos.profesores.count(),
-    asignaturas: await baseDatos.asignaturas.count(),
-    eventos: await baseDatos.eventos.count(),
-    calificaciones: await baseDatos.calificaciones.count(),
-  }))
 
   async function manejarExportacion() {
     try {
@@ -63,16 +55,21 @@ export function Configuracion() {
     <div className="space-y-6">
       <EncabezadoPagina
         titulo="Configuración"
-        descripcion="Preferencias generales, periodos y respaldos."
+        descripcion="Preferencias generales, periodos, exportaciones y respaldos."
       />
 
+      <SeccionPreferencias />
+
       <SeccionPeriodos />
+
+      <SeccionExportaciones />
 
       <Card>
         <CardHeader>
           <CardTitle>Respaldo de datos</CardTitle>
           <CardDescription>
-            Exporta un archivo JSON con toda tu información o restaura un respaldo anterior.
+            Exporta un archivo JSON con toda tu información o restaura un respaldo anterior. Al
+            importar se reemplazan los datos actuales.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 sm:flex-row">
@@ -98,25 +95,7 @@ export function Configuracion() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <HardDrive className="size-4" aria-hidden="true" />
-            Datos guardados
-          </CardTitle>
-          <CardDescription>
-            Los datos viven en este dispositivo. Si borras la caché del navegador, se perderán:
-            exporta un respaldo con frecuencia.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-2">
-          <Badge variant="secondary">Periodos: {resumen?.periodos ?? 0}</Badge>
-          <Badge variant="secondary">Profesores: {resumen?.profesores ?? 0}</Badge>
-          <Badge variant="secondary">Asignaturas: {resumen?.asignaturas ?? 0}</Badge>
-          <Badge variant="secondary">Eventos: {resumen?.eventos ?? 0}</Badge>
-          <Badge variant="secondary">Calificaciones: {resumen?.calificaciones ?? 0}</Badge>
-        </CardContent>
-      </Card>
+      <SeccionSeguridad />
     </div>
   )
 }
