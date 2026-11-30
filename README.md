@@ -29,6 +29,7 @@ npm run format:check # verificar formato
 npm run typecheck    # verificar tipos
 npm run test         # ejecutar pruebas
 npm run test:watch   # pruebas en modo vigilancia
+npm run iconos       # regenerar los iconos PNG de la PWA
 ```
 
 ## Estructura
@@ -79,6 +80,18 @@ navegador y muestra cada recordatorio una sola vez (las clases, una vez al día)
 
 En web pura las notificaciones solo se muestran con la aplicación abierta o
 instalada; no están garantizadas con la app cerrada.
+
+## Instalación como app
+
+- **Android / Chrome / Edge**: cuando el navegador lo permite, aparece un aviso
+  para instalar la app; también se puede usar _Instalar aplicación_ desde el
+  menú del navegador. El aviso se puede descartar y no vuelve a mostrarse.
+- **iPhone / iPad**: abre la app en Safari, toca **Compartir** y elige
+  **Añadir a pantalla de inicio**. iOS no muestra un aviso automático.
+- **Offline**: si el dispositivo pierde la conexión, aparece una franja
+  _Sin conexión_ mientras los datos locales siguen disponibles.
+- Los iconos PNG (normal y _maskable_) se generan desde
+  `scripts/generarIconos.mjs` con `npm run iconos`.
 
 ## Exportaciones
 
