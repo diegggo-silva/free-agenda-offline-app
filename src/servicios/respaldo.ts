@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { baseDatos } from '@/baseDatos/baseDatos'
+import { descargarTexto } from '@/modulos/exportaciones/descargar'
 import type {
   Asignatura,
   Calificacion,
@@ -12,6 +13,8 @@ import type {
   Profesor,
 } from '@/tipos/entidades'
 import { ahoraIso } from '@/utilidades/id'
+
+import { guardarConfiguracion } from './configuracion'
 
 export const NOMBRE_APLICACION = 'super-agenda'
 export const VERSION_ESQUEMA = 1
@@ -95,17 +98,17 @@ export function serializarRespaldo(respaldo: Respaldo): string {
 export async function descargarRespaldo(): Promise<void> {
   const respaldo = await exportarRespaldo()
   const contenido = serializarRespaldo(respaldo)
-  const archivo = new Blob([contenido], { type: 'application/json' })
-  const url = URL.createObjectURL(archivo)
-  const enlace = document.createElement('a')
   const fecha = new Date().toISOString().slice(0, 10)
 
-  enlace.href = url
-  enlace.download = `super-agenda-respaldo-${fecha}.json`
-  document.body.appendChild(enlace)
-  enlace.click()
-  enlace.remove()
-  URL.revokeObjectURL(url)
+  descargarTexto(`super-agenda-respaldo-${fecha}.json`, contenido, 'application/json')
+
+  await guardarConfiguracion({ ultimoRespaldoEn: ahoraIso() }).catch(() => undefined)
+}
+
+export async function borrarTodosLosDatos(): Promise<void> {
+  await baseDatos.transaction('rw', baseDatos.tables, async () => {
+    await Promise.all(baseDatos.tables.map((tabla) => tabla.clear()))
+  })
 }
 
 export async function importarRespaldoDesdeTexto(texto: string): Promise<Respaldo> {

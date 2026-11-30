@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 
+import { ProveedorTema } from '@/aplicacion/tema'
 import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { RecordatoriosAutomaticos } from '@/modulos/recordatorios/RecordatoriosAutomaticos'
 import { obtenerConfiguracion } from '@/servicios/configuracion'
 
 type PropiedadesProveedores = {
@@ -19,9 +21,12 @@ export function Proveedores({ children }: PropiedadesProveedores) {
   }, [])
 
   return (
-    <TooltipProvider>
-      {children}
-      <Toaster position="top-center" />
-    </TooltipProvider>
+    <ProveedorTema>
+      <TooltipProvider>
+        <RecordatoriosAutomaticos />
+        {children}
+        <Toaster position="top-center" />
+      </TooltipProvider>
+    </ProveedorTema>
   )
 }
