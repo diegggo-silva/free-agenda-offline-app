@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 import { NavegacionInferior } from '@/componentes/diseno/NavegacionInferior'
 import { cn } from '@/lib/utils'
+import { CampanaRecordatorios } from '@/modulos/recordatorios/CampanaRecordatorios'
 import { elementoConfiguracion, elementosNavegacion } from '@/navegacion/navegacion'
 
 function Marca() {
@@ -45,31 +46,37 @@ export function DisenoApp() {
           </ul>
         </nav>
         <div className="border-t p-3">
-          <NavLink
-            to={elementoConfiguracion.ruta}
-            className={({ isActive }) =>
-              cn(
-                'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
-                isActive && 'bg-sidebar-accent text-sidebar-accent-foreground',
-              )
-            }
-          >
-            <elementoConfiguracion.icono className="size-4" aria-hidden="true" />
-            <span>{elementoConfiguracion.etiqueta}</span>
-          </NavLink>
+          <div className="flex items-center gap-1">
+            <NavLink
+              to={elementoConfiguracion.ruta}
+              className={({ isActive }) =>
+                cn(
+                  'flex flex-1 items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+                  isActive && 'bg-sidebar-accent text-sidebar-accent-foreground',
+                )
+              }
+            >
+              <elementoConfiguracion.icono className="size-4" aria-hidden="true" />
+              <span>{elementoConfiguracion.etiqueta}</span>
+            </NavLink>
+            <CampanaRecordatorios />
+          </div>
         </div>
       </aside>
 
       <div className="md:pl-64">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/90 px-4 backdrop-blur md:hidden">
           <Marca />
-          <NavLink
-            to={elementoConfiguracion.ruta}
-            aria-label={elementoConfiguracion.etiqueta}
-            className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-          >
-            <elementoConfiguracion.icono className="size-5" aria-hidden="true" />
-          </NavLink>
+          <div className="flex items-center gap-1">
+            <CampanaRecordatorios />
+            <NavLink
+              to={elementoConfiguracion.ruta}
+              aria-label={elementoConfiguracion.etiqueta}
+              className="flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            >
+              <elementoConfiguracion.icono className="size-5" aria-hidden="true" />
+            </NavLink>
+          </div>
         </header>
 
         <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-24 md:px-8 md:pt-8 md:pb-12">
