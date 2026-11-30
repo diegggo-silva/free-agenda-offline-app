@@ -1,7 +1,12 @@
 import type { OcurrenciaClase } from './calculosHorario'
 import type { Asignatura, Evento, Horario } from '@/tipos/entidades'
 
-import { construirElementosDia, minutosDeHora, rangoHorarioDeElementos } from './elementosAgenda'
+import {
+  construirElementosDia,
+  asignarCarriles,
+  minutosDeHora,
+  rangoHorarioDeElementos,
+} from './elementosAgenda'
 
 const ASIGNATURA: Asignatura = {
   id: 'asignatura-1',
@@ -108,5 +113,36 @@ describe('elementos de la agenda', () => {
 
   it('usa un rango por defecto cuando no hay actividades con hora', () => {
     expect(rangoHorarioDeElementos([])).toEqual({ horaInicio: 7, horaFin: 21 })
+  })
+
+  it('reparte en carriles las clases que se solapan', () => {
+    const elementos = construirElementosDia({
+      fecha: '2026-03-16',
+      ocurrencias: [
+        OCURRENCIA,
+        {
+          ...OCURRENCIA,
+          horario: { ...HORARIO, id: 'horario-2' },
+          horaInicio: '10:30',
+          horaFin: '11:30',
+        },
+        {
+          ...OCURRENCIA,
+          horario: { ...HORARIO, id: 'horario-3' },
+          horaInicio: '12:00',
+          horaFin: '13:00',
+        },
+      ],
+      eventos: [],
+      asignaturas: [ASIGNATURA],
+    })
+
+    const carriles = asignarCarriles(elementos)
+    expect(carriles.map(({ elemento, carril }) => [elemento.id, carril])).toEqual([
+      ['clase-horario-1-2026-03-16', 0],
+      ['clase-horario-2-2026-03-16', 1],
+      ['clase-horario-3-2026-03-16', 0],
+    ])
+    expect(carriles.every(({ totalCarriles }) => totalCarriles === 2)).toBe(true)
   })
 })

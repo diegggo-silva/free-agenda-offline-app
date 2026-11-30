@@ -104,3 +104,35 @@ export function rangoHorarioDeElementos(elementos: ElementoAgenda[]): {
     horaFin: Math.min(24, Math.max(21, Math.ceil(maximo / 60))),
   }
 }
+
+export type ElementoConCarril = {
+  elemento: ElementoAgenda
+  carril: number
+  totalCarriles: number
+}
+
+export function asignarCarriles(elementos: ElementoAgenda[]): ElementoConCarril[] {
+  const ordenados = [...elementos].sort(
+    (a, b) =>
+      minutosDeHora(a.horaInicio) - minutosDeHora(b.horaInicio) ||
+      minutosDeHora(a.horaFin ?? a.horaInicio) - minutosDeHora(b.horaFin ?? b.horaInicio),
+  )
+  const fines: number[] = []
+  const asignados = ordenados.map((elemento) => {
+    const inicio = minutosDeHora(elemento.horaInicio)
+    const fin = minutosDeHora(elemento.horaFin ?? elemento.horaInicio) || inicio + 60
+    let carril = fines.findIndex((finCarril) => finCarril <= inicio)
+
+    if (carril === -1) {
+      carril = fines.length
+      fines.push(fin)
+    } else {
+      fines[carril] = fin
+    }
+
+    return { elemento, carril }
+  })
+
+  const totalCarriles = Math.max(1, fines.length)
+  return asignados.map((asignado) => ({ ...asignado, totalCarriles }))
+}
