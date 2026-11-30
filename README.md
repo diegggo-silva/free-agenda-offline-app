@@ -83,6 +83,12 @@ instalada; no están garantizadas con la app cerrada.
 
 ## Instalación como app
 
+La versión publicada está en:
+
+```
+https://diegggo-silva.github.io/free-agenda-offline-app/
+```
+
 - **Android / Chrome / Edge**: cuando el navegador lo permite, aparece un aviso
   para instalar la app; también se puede usar _Instalar aplicación_ desde el
   menú del navegador. El aviso se puede descartar y no vuelve a mostrarse.
@@ -92,6 +98,29 @@ instalada; no están garantizadas con la app cerrada.
   _Sin conexión_ mientras los datos locales siguen disponibles.
 - Los iconos PNG (normal y _maskable_) se generan desde
   `scripts/generarIconos.mjs` con `npm run iconos`.
+
+## Publicación en GitHub Pages
+
+Cada push a `main` compila la app y la publica automáticamente con el flujo
+`.github/workflows/pages.yml`. El flujo intenta activar GitHub Pages solo; si el
+repositorio lo requiere, actívalo una vez:
+
+1. En GitHub, abre **Settings → Pages**.
+2. En _Build and deployment_, elige **Source: GitHub Actions**.
+3. Haz push a `main` o ejecuta el flujo manualmente desde **Actions**.
+
+El flujo compila con `VITE_BASE_PATH=/free-agenda-offline-app/` para que los
+archivos, el manifest y el service worker funcionen dentro de la subcarpeta del
+repositorio, y copia `index.html` a `404.html` para que las rutas directas
+sigan abriendo la app.
+
+En local no hace falta esa variable: `npm run dev` usa la raíz
+(`http://localhost:5173`) y `npm run preview` sirve la compilación local sin
+subcarpeta.
+
+Los datos no se suben a GitHub: cada dispositivo guarda su información en
+IndexedDB. Para pasar datos de un equipo a otro, usa el respaldo JSON de
+**Configuración**.
 
 ## Exportaciones
 
