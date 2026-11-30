@@ -26,4 +26,8 @@ export const rutas: RouteObject[] = [
   },
 ]
 
-export const enrutador = createBrowserRouter(rutas)
+const base = import.meta.env.BASE_URL
+
+export const enrutador = createBrowserRouter(rutas, {
+  basename: base === '/' ? undefined : base.replace(/\/$/, ''),
+})
