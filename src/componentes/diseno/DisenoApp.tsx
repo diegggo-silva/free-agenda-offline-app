@@ -2,6 +2,8 @@ import { CalendarDays } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 
 import { NavegacionInferior } from '@/componentes/diseno/NavegacionInferior'
+import { AvisoInstalacion } from '@/componentes/diseno/AvisoInstalacion'
+import { IndicadorConexion } from '@/componentes/diseno/IndicadorConexion'
 import { cn } from '@/lib/utils'
 import { CampanaRecordatorios } from '@/modulos/recordatorios/CampanaRecordatorios'
 import { elementoConfiguracion, elementosNavegacion } from '@/navegacion/navegacion'
@@ -79,12 +81,15 @@ export function DisenoApp() {
           </div>
         </header>
 
+        <IndicadorConexion />
+
         <main className="mx-auto w-full max-w-6xl px-4 pt-6 pb-24 md:px-8 md:pt-8 md:pb-12">
           <Outlet />
         </main>
       </div>
 
       <NavegacionInferior />
+      <AvisoInstalacion />
     </div>
   )
 }

@@ -23,7 +23,7 @@ export function ProveedorTema({ children }: { children: ReactNode }) {
 }
 
 function SincronizadorTema() {
-  const { setTheme } = useTheme()
+  const { setTheme, resolvedTheme } = useTheme()
   const configuracion = useLiveQuery(() => obtenerConfiguracion(), [])
   const aplicado = useRef<string | null>(null)
 
@@ -34,6 +34,13 @@ function SincronizadorTema() {
     aplicado.current = configuracion.actualizadoEn
     setTheme(temaParaNext(configuracion.tema))
   }, [configuracion, setTheme])
+
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (!meta) return
+
+    meta.setAttribute('content', resolvedTheme === 'dark' ? '#141731' : '#6d5df6')
+  }, [resolvedTheme])
 
   return null
 }
