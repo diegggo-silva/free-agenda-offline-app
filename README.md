@@ -4,7 +4,7 @@
 
 # Super Agenda
 
-**Tu agenda académica, siempre contigo y sin internet.**
+**Tu agenda académica para que no pagues a nadie porque yo también soy pobre y me compadezco de tí, una agenda siempre contigo y sin internet.**
 
 [![Abrir la app](https://img.shields.io/badge/Abrir_app-6D5DF6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://diegggo-silva.github.io/free-agenda-offline-app/)
 
@@ -17,7 +17,7 @@
 
 ---
 
-## ✨ Lo que incluye
+## Qué incluye??
 
 - 📅 **Agenda** — clases recurrentes, excepciones, exámenes y tareas. Vista semanal en PC y día enfocado en móvil.
 - 📊 **Calificaciones** — promedio ponderado, simulador y escalas `0-100`, `0-10`, `0-20` o letras.
@@ -76,4 +76,6 @@ Cada push a `main` compila y despliega automáticamente en GitHub Pages mediante
 
 ---
 
-Hecho con ☕ y sin conexión · [Super Agenda](https://diegggo-silva.github.io/free-agenda-offline-app/)
+Hecho con desamor, ganas de dejar de existir y sin conexión al mundo real· [Super Agenda](https://diegggo-silva.github.io/free-agenda-offline-app/)
+
+Recomienden un buen nombre, no tengo creatividad para eso, jeje.
