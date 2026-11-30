@@ -29,6 +29,7 @@ import {
 import { listarAsignaturas } from '@/modulos/asignaturas/serviciosAsignaturas'
 import { listarEventos, listarExcepciones, listarHorarios } from '@/modulos/agenda/serviciosAgenda'
 import { obtenerConfiguracion } from '@/servicios/configuracion'
+import { COLOR_SIN_ASIGNATURA } from '@/utilidades/colores'
 import { fechaIso, formatearHora, inicioDeSemana } from '@/utilidades/fechas'
 
 type PromedioAsignatura = {
@@ -305,7 +306,7 @@ export function Tablero() {
                     >
                       <span
                         className="size-2.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: asignatura?.color ?? '#64748b' }}
+                        style={{ backgroundColor: asignatura?.color ?? COLOR_SIN_ASIGNATURA }}
                         aria-hidden="true"
                       />
                       <div className="min-w-0 flex-1">

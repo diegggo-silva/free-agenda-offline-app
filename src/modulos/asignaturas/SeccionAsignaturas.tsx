@@ -43,10 +43,11 @@ import { listarPeriodos } from '@/modulos/periodos/serviciosPeriodos'
 import { listarProfesores } from '@/modulos/profesores/serviciosProfesores'
 import { obtenerConfiguracion } from '@/servicios/configuracion'
 import type { Asignatura } from '@/tipos/entidades'
+import { COLOR_ASIGNATURA_PREDETERMINADO, PALETA_ASIGNATURAS } from '@/utilidades/colores'
 import { mensajeDeError } from '@/utilidades/errores'
 import { cn } from '@/lib/utils'
 
-import { ESCALAS, PALETA_COLORES, esquemaAsignatura, etiquetaEscala } from './esquemaAsignatura'
+import { ESCALAS, esquemaAsignatura, etiquetaEscala } from './esquemaAsignatura'
 import type { DatosAsignatura } from './esquemaAsignatura'
 import {
   actualizarAsignatura,
@@ -67,7 +68,7 @@ function valoresIniciales(
     codigo: asignatura?.codigo ?? '',
     periodoId: asignatura?.periodoId ?? periodoPorDefecto,
     profesorId: asignatura?.profesorId,
-    color: asignatura?.color ?? PALETA_COLORES[0],
+    color: asignatura?.color ?? COLOR_ASIGNATURA_PREDETERMINADO,
     creditos: asignatura?.creditos,
     horasEstudioSemanales: asignatura?.horasEstudioSemanales,
     aula: asignatura?.aula ?? '',
@@ -380,7 +381,7 @@ export function SeccionAsignaturas() {
                 name="color"
                 render={({ field }) => (
                   <div className="flex flex-wrap gap-2">
-                    {PALETA_COLORES.map((color) => (
+                    {PALETA_ASIGNATURAS.map((color) => (
                       <button
                         key={color}
                         type="button"

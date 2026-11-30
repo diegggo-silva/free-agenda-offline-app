@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import type { Asignatura, Evento, ExcepcionHorario, Horario } from '@/tipos/entidades'
+import { COLOR_SIN_ASIGNATURA } from '@/utilidades/colores'
 import {
   DIAS_SEMANA,
   diasDeLaSemana,
@@ -146,7 +147,7 @@ export function SemanaAgenda({
                           'w-full rounded-md border-l-2 bg-muted/40 px-2 py-1.5 text-left text-xs transition hover:bg-muted',
                           ocurrencia.cancelada && 'opacity-50 line-through',
                         )}
-                        style={{ borderLeftColor: asignatura?.color ?? '#64748b' }}
+                        style={{ borderLeftColor: asignatura?.color ?? COLOR_SIN_ASIGNATURA }}
                         onClick={() => setOcurrenciaSeleccionada(ocurrencia)}
                       >
                         <p className="truncate font-medium">{asignatura?.nombre ?? 'Clase'}</p>

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { EstadoVacio } from '@/componentes/diseno/EstadoVacio'
 import type { Asignatura, Horario } from '@/tipos/entidades'
+import { COLOR_SIN_ASIGNATURA } from '@/utilidades/colores'
 import { mensajeDeError } from '@/utilidades/errores'
 import { DIAS_SEMANA, etiquetaDia, formatearHora } from '@/utilidades/fechas'
 
@@ -102,7 +103,7 @@ export function ListaHorarioSemanal({
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           className="size-2.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: asignatura?.color ?? '#64748b' }}
+                          style={{ backgroundColor: asignatura?.color ?? COLOR_SIN_ASIGNATURA }}
                           aria-hidden="true"
                         />
                         <span className="font-medium">{asignatura?.nombre ?? 'Asignatura'}</span>

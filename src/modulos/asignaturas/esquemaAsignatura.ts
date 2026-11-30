@@ -9,19 +9,6 @@ export const ESCALAS: { valor: EscalaCalificacion; etiqueta: string }[] = [
   { valor: 'letras', etiqueta: 'Letras (A - F)' },
 ]
 
-export const PALETA_COLORES = [
-  '#4f46e5',
-  '#0891b2',
-  '#059669',
-  '#ca8a04',
-  '#ea580c',
-  '#dc2626',
-  '#db2777',
-  '#7c3aed',
-  '#475569',
-  '#0f172a',
-]
-
 export const esquemaAsignatura = z.object({
   nombre: z.string().trim().min(1, 'El nombre es obligatorio.').max(120, 'Máximo 120 caracteres.'),
   codigo: z.string().trim().max(30, 'Máximo 30 caracteres.').optional(),

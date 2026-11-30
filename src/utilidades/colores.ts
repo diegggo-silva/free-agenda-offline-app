@@ -1,0 +1,16 @@
+export const PALETA_ASIGNATURAS = [
+  '#6D5DF6',
+  '#4F46E5',
+  '#2563EB',
+  '#0891B2',
+  '#0D9488',
+  '#059669',
+  '#D97706',
+  '#EA580C',
+  '#E11D48',
+  '#DB2777',
+]
+
+export const COLOR_ASIGNATURA_PREDETERMINADO = PALETA_ASIGNATURAS[0]
+
+export const COLOR_SIN_ASIGNATURA = '#64748B'

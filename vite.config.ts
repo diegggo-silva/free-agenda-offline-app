@@ -20,8 +20,8 @@ export default defineConfig({
         lang: 'es',
         start_url: '/',
         display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#4f46e5',
+        background_color: '#fbfbff',
+        theme_color: '#6d5df6',
         icons: [
           {
             src: '/icono.svg',
